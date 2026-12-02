@@ -40,13 +40,14 @@ import Lucid
 import System.Directory (doesDirectoryExist, doesFileExist)
 import System.FilePath ((</>))
 import Text.MMark qualified as MMark
-import Text.MMark.Extension.Internal (inlinesOf)
 import Text.MMark.Render (RenderExtension)
 import Text.MMark.Render qualified as Render
 import Text.MMark.Trans (Block (..), Bni, Inline (..), Trans, TransT)
 import Text.MMark.Trans qualified as Trans
 import Text.URI (URI (..))
 import Text.URI qualified as URI
+
+import Text.MMark.Extension.Internal (inlinesOf)
 
 -- | When the title of a link starts with the word @\"_blank\"@,
 -- @\"_self\"@, @\"_parent\"@, or @\"_top\"@, it's stripped from the title (as
@@ -126,7 +127,8 @@ checkLocalFiles base block = do
       Nothing -> return ()
       Just p -> do
         let path = base </> T.unpack p
-        there <- liftIO $ (||) <$> doesFileExist path <*> doesDirectoryExist path
+        there <-
+          liftIO $ (||) <$> doesFileExist path <*> doesDirectoryExist path
         if there
           then return ()
           else Trans.report spn ("there is nothing at " <> T.pack path)

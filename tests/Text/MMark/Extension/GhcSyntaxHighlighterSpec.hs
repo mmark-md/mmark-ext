@@ -4,6 +4,7 @@ module Text.MMark.Extension.GhcSyntaxHighlighterSpec (spec) where
 
 import Data.Text qualified as T
 import Test.Hspec
+
 import Text.MMark.Extension.GhcSyntaxHighlighter
 import Text.MMark.Extension.TestUtils
 

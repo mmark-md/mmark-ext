@@ -3,6 +3,7 @@
 module Text.MMark.Extension.KbdSpec (spec) where
 
 import Test.Hspec
+
 import Text.MMark.Extension.Kbd
 import Text.MMark.Extension.TestUtils
 

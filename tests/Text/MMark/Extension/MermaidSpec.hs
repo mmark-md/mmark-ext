@@ -7,6 +7,7 @@ import Data.Text.Lazy qualified as TL
 import Lucid qualified as L
 import Test.Hspec
 import Text.MMark qualified as MMark
+
 import Text.MMark.Extension.Mermaid
 import Text.MMark.Extension.TestUtils
 

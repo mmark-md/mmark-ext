@@ -4,6 +4,7 @@ module Text.MMark.Extension.EmojiSpec (spec) where
 
 import Data.Map.Strict qualified as M
 import Test.Hspec
+
 import Text.MMark.Extension.Emoji
 import Text.MMark.Extension.TestUtils
 

@@ -4,6 +4,7 @@ module Text.MMark.Extension.SkylightingSpec (spec) where
 
 import Data.Text qualified as T
 import Test.Hspec
+
 import Text.MMark.Extension.Skylighting
 import Text.MMark.Extension.TestUtils
 

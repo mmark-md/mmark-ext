@@ -8,9 +8,10 @@ import Data.Map.Strict qualified as M
 import Data.Text (Text)
 import Lucid
 import Test.Hspec
+import Text.URI.QQ (scheme)
+
 import Text.MMark.Extension.Icons
 import Text.MMark.Extension.TestUtils
-import Text.URI.QQ (scheme)
 
 spec :: Spec
 spec = do

@@ -3,6 +3,7 @@
 module Text.MMark.Extension.MathJaxSpec (spec) where
 
 import Test.Hspec
+
 import Text.MMark.Extension.MathJax
 import Text.MMark.Extension.TestUtils
 

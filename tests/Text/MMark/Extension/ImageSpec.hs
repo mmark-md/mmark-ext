@@ -12,10 +12,11 @@ import Data.Word (Word8)
 import System.FilePath ((</>))
 import Test.Hspec
 import Text.MMark qualified as MMark
-import Text.MMark.Extension.Image
-import Text.MMark.Extension.TestUtils
 import Text.MMark.Trans (Span)
 import Text.URI qualified as URI
+
+import Text.MMark.Extension.Image
+import Text.MMark.Extension.TestUtils
 
 spec :: Spec
 spec = do

@@ -10,10 +10,11 @@ import System.Directory (createDirectory)
 import System.FilePath ((</>))
 import Test.Hspec
 import Text.MMark qualified as MMark
-import Text.MMark.Extension.Link
-import Text.MMark.Extension.TestUtils
 import Text.URI (URI)
 import Text.URI qualified as URI
+
+import Text.MMark.Extension.Link
+import Text.MMark.Extension.TestUtils
 
 spec :: Spec
 spec = do

@@ -70,7 +70,8 @@ permalinksWith p klass spoken shown = Render.blockRender $ \old block ->
     link :: Ois -> Html ()
     link ois =
       a_
-        ( href_ (URI.render (Render.headerFragment (Render.headerId (getOis ois))))
+        ( href_
+            (URI.render (Render.headerFragment (Render.headerId (getOis ois))))
             : class_ klass
             : how
         )

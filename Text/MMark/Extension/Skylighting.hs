@@ -22,9 +22,10 @@ import Data.Text qualified as T
 import Lucid
 import Skylighting (Token, TokenType (..))
 import Skylighting qualified as S
-import Text.MMark.Extension.Internal (infoStringParts, withLineHighlight)
 import Text.MMark.Render (Block (..), RenderExtension)
 import Text.MMark.Render qualified as Ext
+
+import Text.MMark.Extension.Internal (infoStringParts, withLineHighlight)
 
 -- | Use the @skylighting@ package to render code blocks with info strings
 -- that result in a successful lookup from 'S.defaultSyntaxMap'.

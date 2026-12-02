@@ -5,6 +5,7 @@ module Text.MMark.Extension.FootnotesSpec (spec) where
 import Data.Text (Text)
 import Test.Hspec
 import Text.MMark qualified as MMark
+
 import Text.MMark.Extension.Footnotes
 import Text.MMark.Extension.TestUtils
 
@@ -38,12 +39,15 @@ spec =
           `shouldReturn` []
       it "reports a reference to a footnote that does not exist" $
         check "Text [2](footnote:2).\n\n> footnotes\n>\n> 1. The note.\n"
-          `shouldReturn` ["1:6: there is no footnote 2", "5:6: nothing refers to footnote 1"]
+          `shouldReturn` [ "1:6: there is no footnote 2",
+                           "5:6: nothing refers to footnote 1"
+                         ]
       it "reports a footnote nothing refers to" $
         check "Text.\n\n> footnotes\n>\n> 1. Orphan.\n"
           `shouldReturn` ["5:6: nothing refers to footnote 1"]
       it "reports a footnote that is referred to more than once" $
-        check "A [1](footnote:1) and B [1](footnote:1).\n\n> footnotes\n>\n> 1. N.\n"
+        check
+          "A [1](footnote:1) and B [1](footnote:1).\n\n> footnotes\n>\n> 1. N.\n"
           `shouldReturn` [ "1:25: footnote 1 is referred to more than once, which would give the references the same id"
                          ]
       it "reports a reference whose path is not a number" $
@@ -52,7 +56,8 @@ spec =
                            "5:6: nothing refers to footnote 1"
                          ]
       it "reaches references nested inside other inlines" $
-        check "T [1](footnote:1) *and [2](footnote:2)*.\n\n> footnotes\n>\n> 1. A.\n> 2. B.\n"
+        check
+          "T [1](footnote:1) *and [2](footnote:2)*.\n\n> footnotes\n>\n> 1. A.\n> 2. B.\n"
           `shouldReturn` []
       it "reports every problem exactly once" $
         check "[9](footnote:9)\n\nSome text.\n\nMore text.\n"
