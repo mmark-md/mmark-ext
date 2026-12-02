@@ -35,9 +35,10 @@ where
 import Data.Text (Text)
 import Data.Text qualified as T
 import Lucid
-import Text.MMark.Extension.Internal (lineSpec, withLineHighlight)
 import Text.MMark.Render (Block (..), RenderExtension)
 import Text.MMark.Render qualified as Render
+
+import Text.MMark.Extension.Internal (lineSpec, withLineHighlight)
 
 -- | Render a code block whose info string ends with a line specification,
 -- giving the lines it names the class @\"highlighted-line\"@.

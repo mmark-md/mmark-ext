@@ -4,8 +4,9 @@ module Text.MMark.Extension.MetadataSpec (spec) where
 
 import Test.Hspec
 import Text.MMark qualified as MMark
-import Text.MMark.Extension.Metadata
 import Text.URI qualified as URI
+
+import Text.MMark.Extension.Metadata
 
 spec :: Spec
 spec = describe "metadataScanner" $ do

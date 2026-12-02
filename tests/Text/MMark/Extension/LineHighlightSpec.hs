@@ -4,6 +4,7 @@ module Text.MMark.Extension.LineHighlightSpec (spec) where
 
 import Data.Text qualified as T
 import Test.Hspec
+
 import Text.MMark.Extension.LineHighlight
 import Text.MMark.Extension.TestUtils
 
@@ -15,7 +16,8 @@ spec = do
     it "reads a range" $
       parseLineSpec "haskell {4-6}" `shouldBe` Just (Just "haskell", [4, 5, 6])
     it "reads a mixture" $
-      parseLineSpec "haskell {2,4-6}" `shouldBe` Just (Just "haskell", [2, 4, 5, 6])
+      parseLineSpec "haskell {2,4-6}"
+        `shouldBe` Just (Just "haskell", [2, 4, 5, 6])
     it "works without a language" $
       parseLineSpec "{1}" `shouldBe` Just (Nothing, [1])
     it "gives nothing when there is no specification" $

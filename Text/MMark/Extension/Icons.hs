@@ -65,7 +65,6 @@ import Data.Text (Text)
 import Data.Text qualified as T
 import Lucid
 import Lucid.Base (makeAttribute)
-import Text.MMark.Extension.Internal (inlinesOf)
 import Text.MMark.Render (Inline (..), RenderExtension)
 import Text.MMark.Render qualified as Render
 import Text.MMark.Trans (Bni, Trans)
@@ -73,6 +72,8 @@ import Text.MMark.Trans qualified as Trans
 import Text.URI (RText, RTextLabel (..), URI)
 import Text.URI qualified as URI
 import Text.URI.QQ (scheme)
+
+import Text.MMark.Extension.Internal (inlinesOf)
 
 -- | Put the SVG of an icon in place of every link with the @icon@ scheme
 -- that names one:

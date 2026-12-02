@@ -27,10 +27,11 @@ import Control.Foldl qualified as L
 import Data.Text (Text)
 import Data.Text qualified as T
 import Text.MMark qualified as MMark
-import Text.MMark.Extension.Internal (inlinesOf)
 import Text.MMark.Trans (Block (..), Bni, Inline (..))
 import Text.MMark.Trans qualified as Trans
 import Text.URI (URI)
+
+import Text.MMark.Extension.Internal (inlinesOf)
 
 -- | What 'metadataScanner' finds out about a document.
 data Metadata = Metadata

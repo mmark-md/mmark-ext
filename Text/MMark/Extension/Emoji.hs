@@ -63,7 +63,10 @@ chunks t =
                   cs -> Left (before <> ":") : cs
                 else Left before : Right name : chunks (T.drop 1 rest')
   where
-    nameChar c = c `elem` ("_+-" :: String) || c `elem` ['a' .. 'z'] || c `elem` ['0' .. '9']
+    nameChar c =
+      c `elem` ("_+-" :: String)
+        || c `elem` ['a' .. 'z']
+        || c `elem` ['0' .. '9']
 
 -- | The table 'emoji' uses: a couple of hundred of the shortcodes that come
 -- up most often, grouped below by what they are about. The names are the

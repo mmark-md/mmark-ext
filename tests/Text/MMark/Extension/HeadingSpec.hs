@@ -6,6 +6,7 @@ import Data.Text (Text)
 import Data.Text qualified as T
 import Test.Hspec
 import Text.MMark qualified as MMark
+
 import Text.MMark.Extension.Heading
 import Text.MMark.Extension.TestUtils
 

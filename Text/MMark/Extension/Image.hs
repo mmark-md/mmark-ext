@@ -43,12 +43,13 @@ import Lucid
 import Lucid.Base (makeAttribute)
 import System.IO (IOMode (..), withBinaryFile)
 import Text.MMark qualified as MMark
-import Text.MMark.Extension.Internal (inlinesOf)
 import Text.MMark.Render (Bni, Inline (..), RenderExtension, Span)
 import Text.MMark.Render qualified as Render
 import Text.MMark.Trans (Trans)
 import Text.MMark.Trans qualified as Trans
 import Text.URI (URI)
+
+import Text.MMark.Extension.Internal (inlinesOf)
 
 -- | Give every image @loading=\"lazy\"@ and @decoding=\"async\"@, so that
 -- an image far down the page does not hold up the ones the reader can see.
@@ -76,7 +77,9 @@ checkAltText block = do
     check = \case
       Image spn desc _ _
         | Trans.asPlainText desc == "" ->
-            Trans.report spn "this image has no description for the alt attribute"
+            Trans.report
+              spn
+              "this image has no description for the alt attribute"
       _ -> return ()
 
 -- | Collect the URI of every image of a document, by the span of the image

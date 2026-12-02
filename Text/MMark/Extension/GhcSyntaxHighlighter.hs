@@ -23,9 +23,10 @@ import Data.Text (Text)
 import Data.Text qualified as T
 import GHC.SyntaxHighlighter
 import Lucid
-import Text.MMark.Extension.Internal (infoStringParts, withLineHighlight)
 import Text.MMark.Render (Block (..), RenderExtension)
 import Text.MMark.Render qualified as Ext
+
+import Text.MMark.Extension.Internal (infoStringParts, withLineHighlight)
 
 -- | Use the @ghc-syntax-highlighter@ package to highlight Haskell code. The
 -- extension is applied only to code blocks with the info string

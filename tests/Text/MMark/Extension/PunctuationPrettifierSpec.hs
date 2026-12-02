@@ -3,6 +3,7 @@
 module Text.MMark.Extension.PunctuationPrettifierSpec (spec) where
 
 import Test.Hspec
+
 import Text.MMark.Extension.PunctuationPrettifier
 import Text.MMark.Extension.TestUtils
 
@@ -12,7 +13,8 @@ spec =
     let to = withTrans punctuationPrettifier
     context "on plain inlines" $ do
       it "replaces ... with ellipsis" $
-        "He forgot where he came from..." `to` "<p>He forgot where he came from…</p>\n"
+        "He forgot where he came from..."
+          `to` "<p>He forgot where he came from…</p>\n"
       it "replaces --- with em dash" $
         "Here we go---at last." `to` "<p>Here we go—at last.</p>\n"
       it "replaces -- with en dash" $
