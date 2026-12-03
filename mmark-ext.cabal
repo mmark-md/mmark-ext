@@ -36,7 +36,34 @@ flag dev
   default: False
   manual: True
 
+common shared
+  default-language: GHC2021
+  build-depends:
+    base >=4.16 && <5,
+    bytestring >=0.10 && <0.13,
+    containers >=0.5 && <0.9,
+    directory >=1.2 && <1.4,
+    filepath >=1.4 && <1.6,
+    lucid >=2.9.13 && <3,
+    mmark >=0.1 && <0.2,
+    modern-uri >=0.3.4.4 && <0.4,
+    text >=0.2 && <2.2,
+
+  ghc-options: -Wall
+
+  if flag(dev)
+    ghc-options:
+      -Werror
+      -Wredundant-constraints
+      -Wpartial-fields
+      -Wunused-packages
+      -haddock
+      -Winvalid-haddock
+  else
+    ghc-options: -O2
+
 library
+  import: shared
   exposed-modules:
     Text.MMark.Extension.Comment
     Text.MMark.Extension.Common
@@ -58,37 +85,14 @@ library
     Text.MMark.Extension.TableOfContents
 
   other-modules: Text.MMark.Extension.Internal
-  default-language: GHC2021
   build-depends:
-    base >=4.16 && <5,
-    bytestring >=0.10 && <0.13,
-    containers >=0.5 && <0.9,
-    directory >=1.2 && <1.4,
-    filepath >=1.4 && <1.6,
     foldl >=1.2 && <1.5,
     ghc-syntax-highlighter >=0.0.1 && <0.1,
-    lucid >=2.9.13 && <3,
     microlens >=0.4 && <0.6,
-    mmark >=0.1 && <0.2,
-    modern-uri >=0.3.4.4 && <0.4,
     skylighting >=0.7.6 && <0.16,
-    text >=0.2 && <2.2,
-
-  if flag(dev)
-    ghc-options:
-      -Wall
-      -Werror
-      -Wredundant-constraints
-      -Wpartial-fields
-      -Wunused-packages
-      -haddock
-      -Winvalid-haddock
-  else
-    ghc-options:
-      -O2
-      -Wall
 
 test-suite tests
+  import: shared
   type: exitcode-stdio-1.0
   main-is: Spec.hs
   build-tool-depends: hspec-discover:hspec-discover >=2.0 && <3.0
@@ -113,31 +117,7 @@ test-suite tests
     Text.MMark.Extension.TableOfContentsSpec
     Text.MMark.Extension.TestUtils
 
-  default-language: GHC2021
   build-depends:
-    base >=4.16 && <5,
-    bytestring >=0.10 && <0.13,
-    containers >=0.5 && <0.9,
-    directory >=1.2 && <1.4,
-    filepath >=1.4 && <1.6,
     hspec >=2 && <3,
-    lucid >=2.9.13 && <3,
     megaparsec >=8 && <10,
-    mmark >=0.1 && <0.2,
     mmark-ext,
-    modern-uri >=0.3.4.4 && <0.4,
-    text >=0.2 && <2.2,
-
-  if flag(dev)
-    ghc-options:
-      -Wall
-      -Werror
-      -Wredundant-constraints
-      -Wpartial-fields
-      -Wunused-packages
-      -haddock
-      -Winvalid-haddock
-  else
-    ghc-options:
-      -O2
-      -Wall
