@@ -89,7 +89,7 @@ library
     foldl >=1.2 && <1.5,
     ghc-syntax-highlighter >=0.0.1 && <0.1,
     microlens >=0.4 && <0.6,
-    skylighting >=0.7.6 && <0.16,
+    skylighting >=0.7.6 && <0.17,
 
 test-suite tests
   import: shared
