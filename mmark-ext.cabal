@@ -46,7 +46,7 @@ common shared
     filepath >=1.4 && <1.6,
     lucid >=2.9.13 && <3,
     mmark >=0.1 && <0.2,
-    modern-uri >=0.3.4.4 && <0.4,
+    modern-uri >=1.0 && <1.1,
     text >=0.2 && <2.2,
 
   ghc-options: -Wall

@@ -1,3 +1,10 @@
+## Unreleased
+
+* MMark Ext now works with `modern-uri` 1.0.0.0. The icons extension still
+  skips empty path segments, which that version keeps, so `<icon:github/>`
+  adds no empty class. [PR
+  74](https://github.com/mmark-md/mmark-ext/pull/74).
+
 ## MMark Ext 0.3.0.0
 
 * The package now requires `mmark-0.1` or later.

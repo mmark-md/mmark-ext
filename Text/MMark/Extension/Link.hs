@@ -170,13 +170,13 @@ links = foldMap ofInline . inlinesOf
 internalFragment :: URI -> Maybe T.Text
 internalFragment uri =
   case (uriScheme uri, uriAuthority uri, uriPath uri, uriFragment uri) of
-    (Nothing, Left False, Nothing, Just f) -> Just (URI.unRText f)
+    (Nothing, Left False, [], Just f) -> Just (URI.unRText f)
     _ -> Nothing
 
 -- | The path of a URI that points at a file next to the document.
 localPath :: URI -> Maybe T.Text
 localPath uri =
   case (uriScheme uri, uriAuthority uri, uriPath uri) of
-    (Nothing, Left False, Just (_, ps)) ->
-      Just (T.intercalate "/" (URI.unRText <$> foldr (:) [] ps))
+    (Nothing, Left False, ps@(_ : _)) ->
+      Just (T.intercalate "/" (URI.unRText <$> ps))
     _ -> Nothing

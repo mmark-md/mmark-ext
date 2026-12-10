@@ -58,7 +58,6 @@ module Text.MMark.Extension.Icons
   )
 where
 
-import Data.List.NonEmpty (NonEmpty (..))
 import Data.Map.Strict (Map)
 import Data.Map.Strict qualified as M
 import Data.Text (Text)
@@ -184,8 +183,9 @@ checkIconsWith scm table block = do
 hasScheme :: RText 'Scheme -> URI -> Bool
 hasScheme scm uri = URI.uriScheme uri == Just scm
 
--- | The icon a URI names and the modifiers that follow it.
+-- | The icon a URI names and the modifiers that follow it, skipping empty
+-- path segments.
 iconPath :: URI -> Maybe (Text, [Text])
-iconPath uri = case URI.uriPath uri of
-  Just (_, name :| mods) -> Just (URI.unRText name, URI.unRText <$> mods)
-  Nothing -> Nothing
+iconPath uri = case filter (not . T.null) (URI.unRText <$> URI.uriPath uri) of
+  name : mods -> Just (name, mods)
+  [] -> Nothing

@@ -26,6 +26,9 @@ spec = do
     it "turns the rest of the path into classes" $
       "<icon:github/lg/pull-left>"
         `to` "<p><span class=\"icon icon-github icon-lg icon-pull-left\" aria-hidden=\"true\"><svg id=\"gh\"></svg></span></p>\n"
+    it "skips empty path segments" $
+      "<icon:github//lg/>"
+        `to` "<p><span class=\"icon icon-github icon-lg\" aria-hidden=\"true\"><svg id=\"gh\"></svg></span></p>\n"
     it "leaves an icon it does not have as a link" $
       "<icon:nosuch>" `to` "<p><a href=\"icon:nosuch\">icon:nosuch</a></p>\n"
     it "leaves a link with no icon name alone" $
