@@ -1,4 +1,4 @@
-## Unreleased
+## MMark Ext 0.3.0.1
 
 * MMark Ext now works with `modern-uri` 1.0.0.0. The icons extension still
   skips empty path segments, which that version keeps, so `<icon:github/>`
