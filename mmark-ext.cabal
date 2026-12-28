@@ -119,5 +119,5 @@ test-suite tests
 
   build-depends:
     hspec >=2 && <3,
-    megaparsec >=8 && <10,
+    megaparsec >=8 && <11,
     mmark-ext,
